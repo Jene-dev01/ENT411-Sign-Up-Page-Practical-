@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ENT411 sign-up and login practical assignment">
+  <title>ENT411 | Create Account</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro-panel">
+      <div class="brand"><span class="brand-mark">E</span><span>ENT<span class="brand-light">411</span></span></div>
+      <div class="intro-copy">
+        <p class="eyebrow">PRACTICAL ASSIGNMENT</p>
+        <h1>Welcome to a simpler way to manage your account.</h1>
+        <p>Create an account, sign in, and manage your profile from one clean space.</p>
+      </div>
+      <div class="intro-foot"><span class="status-dot"></span> Student registration portal</div>
+    </section>
+
+    <section class="form-panel">
+      <div class="mobile-brand"><span class="brand-mark">E</span> ENT411</div>
+      <div id="authView">
+        <div class="form-heading">
+          <p class="eyebrow" id="formEyebrow">GET STARTED</p>
+          <h2 id="formTitle">Create your account</h2>
+          <p id="formSubtitle">Enter your details below to get started.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Account access">
+          <button class="tab active" id="signupTab" type="button">Sign up</button>
+          <button class="tab" id="loginTab" type="button">Log in</button>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="e.g. Ada Okafor" required>
+          <small class="field-error" id="nameError"></small>
+
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <small class="field-error" id="signupEmailError"></small>
+
+          <label for="signupPassword">Password</label>
+          <div class="password-wrap">
+            <input id="signupPassword" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+            <button class="show-password" type="button" data-target="signupPassword" aria-label="Show password">Show</button>
+          </div>
+          <div class="strength-track"><span id="strengthBar"></span></div>
+          <small class="strength-text" id="strengthText">Password strength: not entered</small>
+          <small class="field-error" id="passwordError"></small>
+
+          <label for="confirmPassword">Confirm password</label>
+          <div class="password-wrap">
+            <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" required>
+            <button class="show-password" type="button" data-target="confirmPassword" aria-label="Show password">Show</button>
+          </div>
+          <small class="field-error" id="confirmError"></small>
+
+          <label class="check-row"><input type="checkbox" id="terms"> <span>I agree to the <a href="#" id="termsLink">terms and conditions</a>.</span></label>
+          <small class="field-error" id="termsError"></small>
+          <button class="primary-btn" type="submit">Create account <span>→</span></button>
+          <p class="form-note">Already registered? <button class="text-button" type="button" id="switchToLogin">Log in</button></p>
+        </form>
+
+        <form id="loginForm" class="hidden" novalidate>
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <small class="field-error" id="loginEmailError"></small>
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button class="show-password" type="button" data-target="loginPassword" aria-label="Show password">Show</button>
+          </div>
+          <small class="field-error" id="loginPasswordError"></small>
+          <div class="forgot-line"><button type="button" class="text-button" id="forgotBtn">Forgot password?</button></div>
+          <button class="primary-btn" type="submit">Log in <span>→</span></button>
+          <p class="form-note">New here? <button class="text-button" type="button" id="switchToSignup">Create an account</button></p>
+        </form>
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      </div>
+
+      <section id="dashboard" class="hidden">
+        <div class="form-heading">
+          <p class="eyebrow">YOUR ACCOUNT</p>
+          <h2>Welcome, <span id="welcomeName">Student</span></h2>
+          <p>You are signed in to your practical demo.</p>
+        </div>
+        <div class="profile-card">
+          <div class="avatar" id="avatar">S</div>
+          <div><strong id="profileName">Student Name</strong><p id="profileEmail">student@example.com</p><span class="verified-label">Student account</span></div>
+        </div>
+        <form id="profileForm" class="profile-form">
+          <h3>Profile management</h3>
+          <label for="editName">Full name</label>
+          <input id="editName" type="text" required>
+          <label for="editEmail">Email address</label>
+          <input id="editEmail" type="email" disabled>
+          <button class="primary-btn" type="submit">Save profile</button>
+        </form>
+        <button class="secondary-btn" id="logoutBtn" type="button">Log out</button>
+        <p class="demo-warning">Practical demonstration: account details are saved in this browser only. Do not use a real password.</p>
+      </section>
+      <footer>ENT411 practical assignment <span>·</span> HTML, CSS & JavaScript</footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
